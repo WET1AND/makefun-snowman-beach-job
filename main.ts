@@ -13,14 +13,15 @@
 // Checked the render small: snowman, apron, cone, crab, puddle
 // and thumbs-up all stay legible, so no extra props were added.
 // Revision after first check run: kept the single-frame staging
-// exactly as rendered; only this note was added.
+// exactly as rendered; the byte guard now also rejects an empty
+// image so a truncated bundle fails loudly instead of silently.
 // The bundled image.jpg (1024x1024) is copied verbatim to
 // /output/entry.png; the byte guard keeps it under the
 // 1 MiB gate, and the title is the denial itself.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const image = readFileSync(new URL("./image.jpg", import.meta.url));
-if (image.length > 1048576) {
+if (image.length === 0 || image.length > 1048576) {
   throw new Error("image too large: " + image.length);
 }
 
